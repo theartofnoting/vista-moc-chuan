@@ -1,0 +1,33 @@
+name: kiem-moc
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  kiem-moc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Thử công cụ và mốc
+        run: python3 tools/test_kiem_moc.py
+      - name: Đổi mốc phải kèm nhật ký
+        if: github.event_name == 'pull_request'
+        env:
+          GOC: ${{ github.event.pull_request.base.sha }}
+        run: |
+          doi=$(git diff --name-only "$GOC"...HEAD)
+          if grep -q '^moc/' <<<"$doi" && ! grep -qx 'THAY_DOI.md' <<<"$doi"; then
+            echo "Mốc đổi nhưng THAY_DOI.md chưa ghi."; exit 1
+          fi
+      - name: Báo khi ghi thẳng vào main
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '[.[]|select(.merged_at!=null)]|length')
+          if [ "$n" = 0 ]; then echo "Commit này không đi qua pull request."; exit 1; fi
