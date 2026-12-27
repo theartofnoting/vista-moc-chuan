@@ -24,6 +24,15 @@ Tải ba tệp `locked_decisions.md`, `audit_issues_master.csv`, `canonical_mani
 
 Dot chỉ điều phối, không kiểm và không nghiệm thu.
 
+## Thử công cụ bằng tệp mẫu
+
+`tools/mau` có ba tệp dữ liệu giả, cùng định dạng với tệp thật. Trên một bản sao của repo:
+
+    python3 tools/kiem_moc.py ghi tools/mau --luc THU
+    python3 tools/kiem_moc.py kiem tools/mau
+
+Lệnh đầu ghi đè `moc/moc.json`, nên chỉ chạy trên bản sao và không đưa kết quả lên. Cách này thử được công cụ, không chứng minh mốc thật khớp với Drive.
+
 ## Giới hạn
 
 - Dấu kiểm cho biết nguồn có đổi hay không. Nó không biết nội dung đúng hay sai, và không chặn context drift.

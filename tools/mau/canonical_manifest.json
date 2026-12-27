@@ -1,0 +1,51 @@
+{
+  "schema_version": "mau",
+  "canonical_live_files": [
+    {
+      "role": "MAU_1",
+      "path": "mau/tep_1.md",
+      "live_version": "v1"
+    },
+    {
+      "role": "MAU_2",
+      "path": "mau/tep_2.md",
+      "live_version": "v2"
+    },
+    {
+      "role": "MAU_3",
+      "path": "mau/tep_3.md",
+      "live_version": "v3"
+    },
+    {
+      "role": "MAU_4",
+      "path": "mau/tep_4.md",
+      "live_version": "v4"
+    },
+    {
+      "role": "MAU_5",
+      "path": "mau/tep_5.md",
+      "live_version": "v5"
+    },
+    {
+      "role": "MAU_6",
+      "path": "mau/tep_6.md",
+      "live_version": "v6"
+    },
+    {
+      "role": "MAU_7",
+      "path": "mau/tep_7.md",
+      "live_version": "v7"
+    },
+    {
+      "role": "MAU_8",
+      "path": "mau/tep_8.md",
+      "live_version": "v8"
+    }
+  ],
+  "form_templates": [
+    {
+      "role": "BODY",
+      "version": "mau"
+    }
+  ]
+}

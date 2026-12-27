@@ -39,8 +39,8 @@ def cat_quyet_dinh(chu):
 
 
 def tach(ten, du_lieu):
-    """Trả về ({mục: dấu kiểm} theo đúng thứ tự, {mục: tên thật}). Không tính khoảng trắng ở cuối mỗi mục."""
-    chu = du_lieu.decode("utf-8-sig")
+    """Trả về ({mục: dấu kiểm} theo đúng thứ tự, {mục: tên thật}). Không tính khoảng trắng ở cuối mỗi mục và kiểu xuống dòng."""
+    chu = du_lieu.decode("utf-8-sig").replace("\r\n", "\n")
     phan, ten_that = {}, {}
 
     def them(muc, noi_dung, that=None, cho=""):

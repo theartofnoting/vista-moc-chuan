@@ -43,6 +43,7 @@ class Thu(unittest.TestCase):
     def test_chi_khac_trinh_bay_van_dung(self):
         y = "chỉ khác khoảng trắng, xuống dòng hoặc cách trình bày"
         self.la(so(md=MD + "\n"), "locked_decisions.md", y)
+        self.la(so(md=MD.replace("\n", "\r\n")), "locked_decisions.md", y)
         self.la(so(c=CSV.replace("\r\n", "\n")), "audit_issues_master.csv", y)
         self.la(so(c=CSV + "\r\n"), "audit_issues_master.csv", y)
         self.la(so(js=JS + " "), "canonical_manifest.json", y)
@@ -63,6 +64,10 @@ class Thu(unittest.TestCase):
             k.tach("x.md", (MD + "\n## khong the\n").encode())
         with self.assertRaisesRegex(ValueError, "QT01"):
             k.tach("x.csv", (CSV + "QT01,lai\r\n").encode())
+
+    def test_tep_mau_doc_duoc(self):
+        kq, _ = k.chup(k.GOC / "tools" / "mau")
+        self.assertEqual([len(kq[t]["muc"]) for t in k.TEP], [16, 21, 10])
 
     def test_moc_chi_co_dau_kiem(self):
         self.assertEqual([p.name for p in k.MOC.parent.iterdir()], ["moc.json"])
