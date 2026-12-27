@@ -1,10 +1,9 @@
-## Thay đổi bằng lời thường
+## Thay đổi
 
-- **Quyết định hoặc mã nào đổi:**
-- **Trước:**
-- **Sau:**
-- **Vì sao:**
-- **Theo quyết định nào của Jane (ngày, câu nói):**
+- **Số quyết định và mã đổi:**
+- **Dấu kiểm SHA-256 của phiếu thay đổi trên Drive:**
+
+Repo công khai: không chép nội dung hay tên quyết định vào đây.
 
 ## Kiểm độc lập
 
@@ -14,4 +13,4 @@
 ## Trước khi hợp nhất
 
 - [ ] Hai bên kiểm cùng kết luận đạt
-- [ ] Jane đã đồng ý
+- [ ] Chủ hồ sơ đã đồng ý
